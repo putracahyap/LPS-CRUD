@@ -1,0 +1,36 @@
+@model Buku
+
+@{
+    ViewData["Title"] = "Tambah Buku";
+}
+
+<h2>Tambah Buku</h2>
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="Judul" class="control-label"></label>
+        <input asp-for="Judul" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Penulis" class="control-label"></label>
+        <input asp-for="Penulis" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="JenisBukuId" class="control-label"></label>
+        <select asp-for="JenisBukuId" class="form-control" asp-items="ViewBag.JenisBukuId"></select>
+    </div>
+    <div class="form-group">
+        <label asp-for="TanggalRilis" class="control-label"></label>
+        <input asp-for="TanggalRilis" class="form-control" type="date"/>
+    </div>
+    <div class="form-group">
+        <label asp-for="JumlahHalaman" class="control-label"></label>
+        <input asp-for="JumlahHalaman" class="form-control" />
+    </div>
+    
+    <div asp-validation-summary="All" class="text-danger"></div>
+    
+    <div class="form-group">
+        <input type="submit" value="Save" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</form>

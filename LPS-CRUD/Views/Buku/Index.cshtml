@@ -1,0 +1,40 @@
+@model IEnumerable<Buku>
+
+@{
+    ViewData["Title"] = "Daftar Buku";
+}
+
+<h2>Daftar Buku</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Tambah Buku</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th>Judul</th>
+        <th>Penulis</th>
+        <th>Jenis Buku</th>
+        <th>Tanggal Rilis</th>
+        <th>Jumlah Halaman</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Judul</td>
+            <td>@item.Penulis</td>
+            <td>@item.JenisBuku.Jenis</td>
+            <td>@item.TanggalRilis.ToShortDateString()</td>
+            <td>@item.JumlahHalaman</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
